@@ -27,11 +27,4 @@ const portfolioConfig = {
   }
 }
 
-const fallbackData = {
-  projects: [],
-  skills: [],
-  experience: [],
-  achievements: []
-}
-
-export { portfolioConfig, fallbackData }
+export { portfolioConfig }

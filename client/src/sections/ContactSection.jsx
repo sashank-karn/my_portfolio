@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import SectionHeading from '../components/SectionHeading'
 import { portfolioConfig } from '../data/portfolioConfig'
-import { sendContactMessage } from '../services/portfolioApi'
 
 const initialForm = {
   name: '',
@@ -26,11 +25,15 @@ function ContactSection() {
     setIsSubmitting(true)
 
     try {
-      await sendContactMessage(formData)
-      setStatus({ type: 'success', message: 'Message sent. Thank you for reaching out.' })
+      const draftedMessage = encodeURIComponent(
+        `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+      )
+      const draftedSubject = encodeURIComponent(formData.subject)
+      window.location.href = `mailto:${portfolioConfig.social.email}?subject=${draftedSubject}&body=${draftedMessage}`
+      setStatus({ type: 'success', message: 'Email draft opened. Please send it from your mail client.' })
       setFormData(initialForm)
     } catch (error) {
-      setStatus({ type: 'error', message: error.message || 'Unable to send message right now.' })
+      setStatus({ type: 'error', message: 'Unable to open mail client. Please email directly.' })
     } finally {
       setIsSubmitting(false)
     }
