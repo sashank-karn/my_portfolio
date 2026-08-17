@@ -11,8 +11,8 @@ function ProjectsSection({ projects = [], isLoading = false }) {
       <div className="container">
         <SectionHeading
           eyebrow="Projects"
-          title="Featured Engineering Work"
-          description="Selected projects showing software, AI and hardware crossover."
+          title="Selected work"
+          description="A mix of software, data, and IoT projects built during my studies."
         />
 
         {isLoading ? <p className="muted-copy">Loading projects...</p> : null}

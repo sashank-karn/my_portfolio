@@ -1,25 +1,37 @@
 import cors from 'cors'
 import express from 'express'
+import rateLimit from 'express-rate-limit'
 import helmet from 'helmet'
 import morgan from 'morgan'
-import achievementRoutes from './routes/achievementRoutes.js'
 import contactRoutes from './routes/contactRoutes.js'
-import experienceRoutes from './routes/experienceRoutes.js'
-import projectRoutes from './routes/projectRoutes.js'
-import skillRoutes from './routes/skillRoutes.js'
 import { errorHandler, notFound } from './middleware/errorMiddleware.js'
 
 const app = express()
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean)
 
 app.use(helmet())
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173'
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true)
+        return
+      }
+
+      callback(new Error('This origin is not allowed to access the API.'))
+    },
+    methods: ['GET', 'POST'],
+    allowedHeaders: ['Content-Type'],
+    maxAge: 86400
   })
 )
 app.use(morgan('dev'))
-app.use(express.json())
-app.use(express.urlencoded({ extended: true }))
+app.use(express.json({ limit: '10kb' }))
+app.use(express.urlencoded({ extended: false, limit: '10kb' }))
+app.disable('x-powered-by')
 
 app.get('/api/health', (req, res) => {
   res.status(200).json({
@@ -28,11 +40,18 @@ app.get('/api/health', (req, res) => {
   })
 })
 
-app.use('/api/projects', projectRoutes)
-app.use('/api/skills', skillRoutes)
-app.use('/api/experience', experienceRoutes)
-app.use('/api/achievements', achievementRoutes)
-app.use('/api/contact', contactRoutes)
+const contactRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many messages were sent from this connection. Please try again later.'
+  }
+})
+
+app.use('/api/contact', contactRateLimiter, contactRoutes)
 
 app.use(notFound)
 app.use(errorHandler)

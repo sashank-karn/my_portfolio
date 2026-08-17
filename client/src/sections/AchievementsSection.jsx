@@ -7,7 +7,7 @@ function AchievementsSection({ achievements = [], isLoading = false }) {
         <SectionHeading
           eyebrow="Activities"
           title="Leadership and Community"
-          description="Structured entries so new achievements can be added quickly from one dataset."
+          description="Activities and contributions outside of coursework."
         />
 
         {isLoading ? (

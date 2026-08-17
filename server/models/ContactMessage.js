@@ -16,17 +16,10 @@ const contactMessageSchema = new mongoose.Schema(
       lowercase: true,
       match: [/^\S+@\S+\.\S+$/, 'Please provide a valid email address']
     },
-    subject: {
-      type: String,
-      required: true,
-      trim: true,
-      maxlength: 120
-    },
     message: {
       type: String,
       required: true,
       trim: true,
-      minlength: 10,
       maxlength: 2000
     },
     status: {
@@ -36,9 +29,13 @@ const contactMessageSchema = new mongoose.Schema(
     }
   },
   {
-    timestamps: true
+    timestamps: true,
+    strict: true
   }
 )
+
+contactMessageSchema.index({ status: 1, createdAt: -1 })
+contactMessageSchema.index({ createdAt: -1 })
 
 const ContactMessage = mongoose.model('ContactMessage', contactMessageSchema)
 

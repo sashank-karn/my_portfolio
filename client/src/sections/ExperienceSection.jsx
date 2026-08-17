@@ -6,8 +6,8 @@ function ExperienceSection({ experience = [], isLoading = false }) {
       <div className="container">
         <SectionHeading
           eyebrow="Education & Experience"
-          title="Academic Foundation"
-          description="Built for clear expansion as internships and new roles are added."
+          title="Education"
+          description="My current academic path."
         />
         {isLoading ? (
           <p className="muted-copy">Loading education and experience...</p>

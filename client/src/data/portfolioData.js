@@ -27,8 +27,8 @@ const projects = [
       'Dark and light mode support',
       'AI-based automatic asset tagging concept'
     ],
-    githubUrl: 'https://github.com/your-username/editorshub',
-    liveUrl: 'https://editorshub-demo.example.com',
+    githubUrl: '',
+    liveUrl: '',
     isFeatured: true,
     status: 'Academic/Personal'
   },
@@ -47,7 +47,7 @@ const projects = [
       'Team collaboration with structured project ownership'
     ],
     teamMembers: ['Prabin Yadav', 'Atharva Kulkarni', 'Ali Al Mubarak'],
-    githubUrl: 'https://github.com/your-username/captrack',
+    githubUrl: '',
     liveUrl: '',
     isFeatured: true,
     status: 'Academic Project'
@@ -75,7 +75,7 @@ const projects = [
       'Networked communication between embedded nodes',
       'Topics: pump/motor, bedroom/light, hall/light1, hall/light2, kitchen/light'
     ],
-    githubUrl: 'https://github.com/your-username/iot-home-automation',
+    githubUrl: '',
     liveUrl: '',
     isFeatured: true,
     status: 'IoT/Embedded'
@@ -93,7 +93,7 @@ const projects = [
       'Feature extraction using vectorization techniques',
       'Model experimentation for translation quality improvements'
     ],
-    githubUrl: 'https://github.com/your-username/en-hi-translation',
+    githubUrl: '',
     liveUrl: '',
     isFeatured: false,
     status: 'Academic ML'
@@ -111,7 +111,7 @@ const projects = [
       'HDFS input/output workflow',
       'Linux-based Hadoop environment setup and execution'
     ],
-    githubUrl: 'https://github.com/your-username/hadoop-word-count',
+    githubUrl: '',
     liveUrl: '',
     isFeatured: false,
     status: 'Big Data Practical'
@@ -129,7 +129,7 @@ const projects = [
       'API endpoints for NoSQL operations',
       'Unstructured data handling and querying'
     ],
-    githubUrl: 'https://github.com/your-username/nosql-api-project',
+    githubUrl: '',
     liveUrl: '',
     isFeatured: false,
     status: 'Database/API'
@@ -178,20 +178,10 @@ const experience = [
     type: 'education',
     startYear: 2023,
     endYear: 2027,
-    details: ['Current Year: 3rd Year / 5th Semester', 'CGPA: 7.22/10'],
+    details: ['7th Semester', 'Final-year phase'],
     isCurrent: true,
     displayOrder: 1
   },
-  {
-    title: 'Future Internship / Industry Experience',
-    organization: 'Add when available',
-    type: 'experience',
-    startYear: null,
-    endYear: null,
-    details: ['Placeholder entry for upcoming professional internships or roles.'],
-    isCurrent: false,
-    displayOrder: 2
-  }
 ]
 
 const achievements = [

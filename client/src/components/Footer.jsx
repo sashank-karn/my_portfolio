@@ -7,7 +7,7 @@ function Footer() {
     <footer className="site-footer">
       <div className="container footer-inner">
         <p>
-          {year} {portfolioConfig.name}. Built with MERN for a cross-domain engineering portfolio.
+          © {year} {portfolioConfig.name}. A personal portfolio and project log.
         </p>
         <div className="footer-links">
           <a href={portfolioConfig.social.github} target="_blank" rel="noreferrer">
@@ -16,7 +16,6 @@ function Footer() {
           <a href={portfolioConfig.social.linkedin} target="_blank" rel="noreferrer">
             LinkedIn
           </a>
-          <a href={`mailto:${portfolioConfig.social.email}`}>Email</a>
         </div>
       </div>
     </footer>

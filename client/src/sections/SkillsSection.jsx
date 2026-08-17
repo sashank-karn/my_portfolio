@@ -9,7 +9,7 @@ function SkillsSection({ skills = [], isLoading = false }) {
         <SectionHeading
           eyebrow="Skills"
           title="Technical Areas"
-          description="Organized by engineering domain, not vanity percentages."
+          description="Tools and topics I have worked with or am actively learning."
         />
         {isLoading ? (
           <p className="muted-copy">Loading skills...</p>

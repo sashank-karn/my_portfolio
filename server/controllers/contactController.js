@@ -1,39 +1,27 @@
 import ContactMessage from '../models/ContactMessage.js'
-
-const getMessages = async (req, res) => {
-  const messages = await ContactMessage.find().sort({ createdAt: -1 })
-  res.status(200).json({ success: true, data: messages })
-}
+import validateContactMessage from '../utils/validateContactMessage.js'
 
 const createMessage = async (req, res) => {
-  const { name, email, subject, message } = req.body
+  const validation = validateContactMessage(req.body)
 
-  if (!name || !email || !subject || !message) {
+  if (!validation.isValid) {
     res.status(400)
-    throw new Error('Name, email, subject and message are required')
+    throw new Error(validation.message)
   }
 
-  const createdMessage = await ContactMessage.create({ name, email, subject, message })
+  if (validation.isSpam) {
+    res.status(201).json({
+      success: true,
+      message: 'Thanks for your message. I will get back to you soon.'
+    })
+    return
+  }
+
+  await ContactMessage.create(validation.data)
   res.status(201).json({
     success: true,
-    data: createdMessage,
-    message: 'Message sent successfully'
+    message: 'Thanks for your message. I will get back to you soon.'
   })
 }
 
-const updateMessageStatus = async (req, res) => {
-  const { status } = req.body
-  const message = await ContactMessage.findById(req.params.id)
-
-  if (!message) {
-    res.status(404)
-    throw new Error('Message not found')
-  }
-
-  message.status = status || message.status
-  const updated = await message.save()
-
-  res.status(200).json({ success: true, data: updated })
-}
-
-export { getMessages, createMessage, updateMessageStatus }
+export { createMessage }
